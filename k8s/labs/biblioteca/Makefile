@@ -34,7 +34,7 @@ deploy: ## Aplica la variante y espera a que los dos Deployments estén listos
 > kubectl -n $(NAMESPACE) rollout status deployment/catalogo --timeout=120s
 
 test: ## Comprueba desde un Pod temporal que web y catalogo responden por su Service
-> kubectl -n $(NAMESPACE) run prueba --rm -i --restart=Never --image=curlimages/curl:8.11.1 --command -- sh -c 'curl -sf --retry 5 --retry-connrefused --retry-delay 2 -o /dev/null http://web && echo "web: responde" && echo -n "catalogo: " && curl -sf --retry 5 --retry-connrefused --retry-delay 2 http://catalogo'
+> kubectl -n $(NAMESPACE) run prueba --rm -i --restart=Never --image=curlimages/curl:8.11.1 --command -- sh -c 'sleep 3; curl -sf --retry 5 --retry-connrefused --retry-delay 2 -o /dev/null http://web && echo "web: responde" && echo -n "catalogo: " && curl -sf --retry 5 --retry-connrefused --retry-delay 2 http://catalogo'
 
 estado: ## Muestra los Deployments y Services de la biblioteca en todos los namespaces
 > kubectl get deployments,services -A -l part-of=biblioteca -L entorno
